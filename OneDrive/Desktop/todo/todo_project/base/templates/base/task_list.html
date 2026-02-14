@@ -1,0 +1,62 @@
+{% extends 'base/main.html' %}
+{% block content %}
+
+<div class="header-bar">
+    <div>
+        <h1>Hello {{ request.user|title }}</h1>
+        <h3 style="margin:0">
+            You have <i>{{ count }}</i> incomplete task{{ count|pluralize }}
+        </h3>
+        <p style="margin: 5px 0 0 0; font-size: 0.9rem; opacity: 0.8;">
+            Today is {{ now|date:"l, F j, Y" }} | {{ now|time:"H:i" }}
+        </p>
+    </div>
+    {% if request.user.is_authenticated %}
+        <a href="{% url 'logout' %}">Logout</a>
+    {% endif %}
+</div>
+
+<div id="search-add-wrapper">
+    <form method="GET" style="display: flex;">
+        <input type="text" name="search-area" value="{{ search_input }}" placeholder="Search tasks...">
+        <input class="button" type="submit" value="Search">
+    </form>
+    
+    {% if search_input %}
+        <a href="{% url 'tasks' %}" style="margin-left: 10px; text-decoration: none; color: #eb796f;">Clear</a>
+    {% endif %}
+
+    <a id="add-link" href="{% url 'task-create' %}">&#43;</a>
+</div>
+
+<div class="task-items-wrapper">
+    {% for task in tasks %}
+    <div class="task-wrapper">
+        <div class="task-title">
+            {% if task.complete %}
+                <div class="task-complete-icon"></div>
+                <i><s><a href="{% url 'task-update' task.id %}">{{ task.title }}</a></s></i>
+            {% else %}
+                <div class="task-incomplete-icon"></div>
+                <a href="{% url 'task-update' task.id %}">{{ task.title }}</a>
+                
+                {% if task.due_date %}
+                    <small style="display: block; color: #666; margin-top: 5px;">
+                        📅 Due: {{ task.due_date|date:"M d, Y" }}
+                    </small>
+                {% endif %}
+            {% endif %}
+        </div>
+        
+        <a class="delete-link" href="{% url 'task-delete' task.id %}">&#215;</a>
+    </div>
+
+    {% empty %}
+    <div style="text-align: center; padding: 40px;">
+        <h3>No tasks found.</h3>
+        <p>Click the <b>+</b> icon to add a new task!</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock content %}

@@ -1,0 +1,45 @@
+{% extends 'base/main.html' %}
+{% block content %}
+
+<div class="header-bar">
+    <a href="{% url 'login' %}">&#8592; Login</a>
+    <h1>Register</h1>
+</div>
+
+<div class="card-body">
+    <form method="POST">
+        {% csrf_token %}
+        
+        <p>
+            <label>Username:</label><br>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <small style="color: #eb796f;">{{ form.username.errors|striptags }}</small>
+            {% endif %}
+        </p>
+
+        <p>
+            <label>Password:</label><br>
+            {{ form.password1 }}
+            {% if form.password1.errors %}
+                <small style="color: #eb796f;">{{ form.password1.errors|striptags }}</small>
+            {% endif %}
+        </p>
+
+        <p>
+            <label>Confirm Password:</label><br>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+                <small style="color: #eb796f;">{{ form.password2.errors|striptags }}</small>
+            {% endif %}
+        </p>
+
+        <input class="button" type="submit" value="Register">
+    </form>
+    
+    <p style="text-align: center; margin-top: 20px;">
+        Already have an account? <a href="{% url 'login' %}" style="color: #2b4b7c;">Login</a>
+    </p>
+</div>
+
+{% endblock content %}
